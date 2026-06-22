@@ -1,0 +1,44 @@
+import { useState } from "react";
+
+function NoteForm({ addNote }) {
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    addNote(title, content);
+
+    setTitle("");
+    setContent("");
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+
+      <input
+        type="text"
+        placeholder="Title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
+
+      <br /><br />
+
+      <textarea
+        placeholder="Content"
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+      />
+
+      <br /><br />
+
+      <button type="submit">
+        Add Note
+      </button>
+
+    </form>
+  );
+}
+
+export default NoteForm;
